@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SplitScribe - 구독 정산 서비스</title>
+    <meta name="description" content="넷플릭스, 디즈니플러스 등 구독 서비스 요금을 자동으로 계산하고 정산 알림을 관리하세요.">
+    <link rel="stylesheet" href="index.css">
+    <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/variable/pretendardvariable.css" rel="stylesheet">
+</head>
+<body>
+    <div class="background-mesh"></div>
+    <main class="container">
+        <header>
+            <h1>SplitScribe</h1>
+            <p>구독료 공유, 이제 잊지 말고 정산하세요.</p>
+        </header>
+
+        <section class="notification-area" id="notificationArea">
+            <!-- 알림이 여기에 표시됩니다 -->
+        </section>
+
+        <section class="card glass-panel form-section">
+            <h2>새 구독 정산 추가</h2>
+            <form id="subscriptionForm">
+                <div class="form-group">
+                    <label for="serviceName">구독 서비스</label>
+                    <select id="serviceName" onchange="toggleCustomService()">
+                        <option value="Netflix">Netflix (넷플릭스)</option>
+                        <option value="DisneyPlus">Disney+ (디즈니+)</option>
+                        <option value="YouTubePremium">YouTube Premium</option>
+                        <option value="Spotify">Spotify</option>
+                        <option value="Custom">직접 입력...</option>
+                    </select>
+                    <input type="text" id="customServiceName" placeholder="서비스 이름 입력" class="hidden" />
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="totalAmount">월 결제 금액 (원)</label>
+                        <input type="number" id="totalAmount" required placeholder="예: 17000">
+                    </div>
+                    <div class="form-group">
+                        <label for="peopleCount">공유 인원 (본인 포함)</label>
+                        <input type="number" id="peopleCount" required min="1" value="4">
+                    </div>
+                </div>
+
+                <div class="form-group result-group">
+                    <span>1인당 부담 금액: </span>
+                    <strong id="splitAmountDisplay">0 원</strong>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="paymentDate">결제일 (매월)</label>
+                        <input type="number" id="paymentDate" required min="1" max="31" placeholder="예: 15">
+                    </div>
+                    <div class="form-group">
+                        <label for="settlementDate">정산일 (매월)</label>
+                        <input type="number" id="settlementDate" required min="1" max="31" placeholder="예: 16">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>알림 설정</label>
+                    <div class="notification-settings">
+                        정산일 기준 <input type="number" id="notifyDays" value="1" min="0" max="10" class="inline-input"> 일 전후로 알림
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="notificationChannel">알림 채널 직접 설정</label>
+                    <input type="text" id="notificationChannel" placeholder="예: 카카오톡, 이메일, 직접 말하기" required>
+                </div>
+
+                <button type="submit" class="btn-primary">정산 항목 추가하기</button>
+            </form>
+        </section>
+
+        <section class="card glass-panel list-section">
+            <h2>진행 중인 정산 목록</h2>
+            <div id="subscriptionList" class="subscription-list">
+                <!-- 항목들이 여기에 렌더링됩니다. -->
+            </div>
+        </section>
+    </main>
+    
+    <!-- 정산 상태 모달/UI 생략 (리스트 내에서 직접 조작) -->
+    <script src="app.js"></script>
+</body>
+</html>
